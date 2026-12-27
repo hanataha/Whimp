@@ -6,6 +6,25 @@
   },
   "whims": [
     {
+      "slug": "pythagorean-manga",
+      "title": "Pythagorean for Babies!",
+      "subtitle": "All 20 full-color pages: Mochi & Sora discover the magic grass shortcut, pour 9 + 16 = 25 square tiles into a² + b² = c², prove it visually with 4 triangles, use the carpenter's 3-4-5 trick, rescue a kitten, and finish with a one-page baby cheat sheet.",
+      "category": "Learn",
+      "tags": [
+        "manga",
+        "math",
+        "pythagorean",
+        "geometry",
+        "colorful",
+        "visual"
+      ],
+      "date": "2026-12-27",
+      "pinned": true,
+      "emoji": "🔺",
+      "accent": "#ffd166",
+      "path": "items/pythagorean-manga/"
+    },
+    {
       "slug": "algebra-manga",
       "title": "Algebra for Babies! (Actually for You)",
       "subtitle": "All 22 full-color pages: Mochi & Sora return to turn x into a Mystery Box, balance the Golden Seesaw, unwrap 2x + 3 = 11, ride the y = mx + b Recipe Machine, toss a rainbow parabola, and wrap it all into a one-page baby cheat sheet.",
