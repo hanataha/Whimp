@@ -394,8 +394,8 @@
   <footer class="hud hud-bottom" id="hudBottom">
     <div class="progress-row">
       <button class="btn" id="btnPrev" type="button">‹ Prev</button>
-      <span class="page-badge" id="pageBadge">1 / 23</span>
-      <input class="scrubber" id="scrubber" type="range" min="1" max="23" value="1" aria-label="Jump to page" />
+      <span class="page-badge" id="pageBadge">1 / 32</span>
+      <input class="scrubber" id="scrubber" type="range" min="1" max="32" value="1" aria-label="Jump to page" />
       <button class="btn" id="btnNext" type="button">Next ›</button>
     </div>
   </footer>
@@ -411,13 +411,14 @@
   </aside>
 
   <script>
-    const TOTAL_PAGES = 23;
+    const TOTAL_PAGES = 32;
     const CHAPTERS = [
       { id: 1, title: "What Is an Angle?", subtitle: "Sakura kite, pizza slices & Mr. Perfect 90° Corner", start: 1, end: 5 },
       { id: 2, title: "The Shadow Trick", subtitle: "Tiny stick, giant tree & twin triangle shapes", start: 6, end: 10 },
       { id: 3, title: "The Ferris Wheel Secret", subtitle: "Unit Circle, Sine (Sky) & Cosine (Couch)", start: 11, end: 16 },
       { id: 4, title: "The Slide Steepness", subtitle: "Tangent = UP ÷ OVER, 45° perfect slide & Trig Trio", start: 17, end: 21 },
-      { id: 5, title: "The Magic Triangle Recipe", subtitle: "Scaling the wheel & SOH · CAH · TOA", start: 22, end: 23 }
+      { id: 5, title: "The Magic Triangle Recipe", subtitle: "Scaling the wheel, SOH · CAH · TOA & rescuing the kite", start: 22, end: 27 },
+      { id: 6, title: "Waves Everywhere! & Cheat Sheet", subtitle: "Sine waves, games & GPS, the one-page baby cheat sheet", start: 28, end: 32 }
     ];
 
     const pageSrc = (n) => "pages/page_" + String(n).padStart(2, "0") + ".jpg";
