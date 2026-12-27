@@ -6,6 +6,24 @@
   },
   "whims": [
     {
+      "slug": "algebra-manga",
+      "title": "Algebra for Babies! (Actually for You)",
+      "subtitle": "All 22 full-color pages: Mochi & Sora return to turn x into a Mystery Box, balance the Golden Seesaw, unwrap 2x + 3 = 11, ride the y = mx + b Recipe Machine, toss a rainbow parabola, and wrap it all into a one-page baby cheat sheet.",
+      "category": "Learn",
+      "tags": [
+        "manga",
+        "math",
+        "algebra",
+        "colorful",
+        "visual"
+      ],
+      "date": "2026-12-27",
+      "pinned": true,
+      "emoji": "📦",
+      "accent": "#b57cff",
+      "path": "items/algebra-manga/"
+    },
+    {
       "slug": "trig-manga",
       "title": "Trigonometry for Babies! (Full-Color Manga)",
       "subtitle": "All 32 full-color pages: a vibrant anime manga with Mochi & Sora explaining angles, shadows, sine, cosine, tangent, SOH-CAH-TOA, rescuing the sakura kite, waves everywhere, and a one-page baby cheat sheet.",
