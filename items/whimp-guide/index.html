@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23161420'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%AA%B7%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0c12">
+<title>How Whimp Works · Whimp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0d0c12; --surface:#191722; --surface2:#211e2c; --line:rgba(236,226,210,.11); --text:#f1e9dc; --muted:#a9a093; --accent:#e7b27a; --pink:#f2a7c3; --green:#9fd3b8; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: radial-gradient(800px 500px at 90% -10%, rgba(232,194,122,.14), transparent 60%), var(--bg); color: var(--text); font-family: "Inter", -apple-system, sans-serif; overflow-x: hidden; line-height: 1.55; }
+  .wrap { width: min(900px, 100% - 28px); margin: 0 auto; }
+  header.top { display: flex; justify-content: space-between; align-items: center; padding: calc(14px + env(safe-area-inset-top)) 0 0; }
+  .back { text-decoration: none; color: var(--text); font-size: 13px; font-weight: 600; padding: 10px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+  .eyebrow { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1 { margin: 22px 0 8px; font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: clamp(34px, 7vw, 56px); line-height: 1.05; }
+  h1 em { color: var(--pink); font-weight: 400; }
+  .lead { color: var(--muted); margin: 0 0 26px; max-width: 600px; }
+  h2 { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 26px; margin: 36px 0 12px; }
+  .steps { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .step { position: relative; padding: 20px 18px 18px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
+  .num { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-family: "Fraunces", Georgia, serif; font-size: 20px; background: linear-gradient(135deg, var(--accent), var(--pink)); color: #1a120a; font-weight: 600; }
+  .step h3 { margin: 12px 0 6px; font-size: 18px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  code, pre { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+  code { font-size: .9em; background: var(--surface2); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; }
+  .code { position: relative; margin: 12px 0; border-radius: 18px; background: #0a0910; border: 1px solid var(--line); overflow: hidden; }
+  .code .bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px 8px 16px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  .code pre { margin: 0; padding: 14px 16px; overflow-x: auto; font-size: 13px; line-height: 1.6; color: #efe6d6; }
+  .copy { min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .k { color: var(--pink); } .s { color: var(--green); } .c { color: #7d756b; }
+  .tree { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: 13.5px; line-height: 1.9; padding: 16px 18px; border-radius: 18px; background: #0a0910; border: 1px solid var(--line); overflow-x: auto; white-space: pre; }
+  .tree b { color: var(--accent); font-weight: 600; }
+  .tree i { color: #7d756b; font-style: normal; }
+  .fields { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .fields th, .fields td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .fields th { color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .req { color: var(--pink); font-size: 11px; font-weight: 700; }
+  .tablewrap { overflow-x: auto; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); padding: 4px 10px; }
+  .try { display: grid; gap: 12px; }
+  label.f { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
+  input.f, select.f { min-height: 46px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 16px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tips { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .tip { padding: 14px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .tip b { color: var(--text); display: block; margin-bottom: 4px; }
+  footer { margin-top: 40px; padding: 18px 0 calc(30px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  @media (max-width: 480px) { .row2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><span class="eyebrow">Whimp · Guide</span><a class="back" href="../../">← Whimp</a></header>
+  <h1>How <em>Whimp</em> works</h1>
+  <p class="lead">Whimp is one website for every spontaneous page. No build step, no new repository — a new whim is just a folder plus one entry in a list.</p>
+
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>Drop in a folder</h3><p>Create <code>items/&lt;slug&gt;/index.html</code>. The slug is a short lowercase name with dashes, like <code>moon-garden</code>. Any images or scripts for that whim live in the same folder.</p></div>
+    <div class="step"><div class="num">2</div><h3>Add one catalog entry</h3><p>Add one object to the <code>whims</code> list in <code>data/whims.json</code> with the same slug. The hub reads that file and the new card, category, tags and search entry appear automatically.</p></div>
+  </div>
+
+  <h2>Folder map</h2>
+  <div class="tree">Whimp/
+├── index.html          <i>the hub: search, menu, stage</i>
+├── styles.css
+├── app.js
+├── data/
+│   └── <b>whims.json</b>      <i>← step 2: the catalog</i>
+└── items/
+    ├── lotus-pond/
+    │   └── index.html
+    ├── kanji-families/
+    │   └── index.html
+    ├── whimp-guide/
+    │   └── index.html
+    └── <b>your-new-whim/</b>
+        └── <b>index.html</b>   <i>← step 1: the new page</i></div>
+
+  <h2>Catalog template</h2>
+  <div class="code">
+    <div class="bar"><span>data/whims.json · one new entry</span><button class="copy" type="button" data-copy="tpl">Copy</button></div>
+    <pre id="tpl">{
+  <span class="k">"slug"</span>: <span class="s">"your-new-whim"</span>,
+  <span class="k">"title"</span>: <span class="s">"Your New Whim"</span>,
+  <span class="k">"subtitle"</span>: <span class="s">"One or two lines about what it is."</span>,
+  <span class="k">"category"</span>: <span class="s">"Play"</span>,
+  <span class="k">"tags"</span>: [<span class="s">"interactive"</span>, <span class="s">"night"</span>],
+  <span class="k">"date"</span>: <span class="s">"2026-12-27"</span>,
+  <span class="k">"pinned"</span>: <span class="k">false</span>,
+  <span class="k">"emoji"</span>: <span class="s">"🌙"</span>,
+  <span class="k">"accent"</span>: <span class="s">"#c9b6ff"</span>,
+  <span class="k">"path"</span>: <span class="s">"items/your-new-whim/"</span>
+}</pre>
+  </div>
+
+  <h2>Try it: build an entry</h2>
+  <div class="try">
+    <div class="row2">
+      <label class="f">Title<input class="f" id="t" value="Moon Garden" maxlength="60"></label>
+      <label class="f">Category<input class="f" id="c" value="Play" maxlength="30"></label>
+    </div>
+    <label class="f">Short description<input class="f" id="s" value="A tiny garden that only blooms at night." maxlength="140"></label>
+    <div class="row2">
+      <label class="f">Tags (comma separated)<input class="f" id="g" value="moon, garden, calm"></label>
+      <label class="f">Emoji<input class="f" id="e" value="🌙" maxlength="4"></label>
+    </div>
+  </div>
+  <div class="code">
+    <div class="bar"><span id="liveSlug">items/moon-garden/index.html</span><button class="copy" type="button" data-copy="live">Copy entry</button></div>
+    <pre id="live"></pre>
+  </div>
+
+  <h2>Fields</h2>
+  <div class="tablewrap">
+    <table class="fields">
+      <tr><th>Field</th><th>What it does</th></tr>
+      <tr><td><code>slug</code> <span class="req">required</span></td><td>Unique id. Must match the folder name in <code>items/</code>. Used in share links like <code>#whim=slug</code>.</td></tr>
+      <tr><td><code>title</code> <span class="req">required</span></td><td>Name on the card and in the menu.</td></tr>
+      <tr><td><code>subtitle</code></td><td>Short description. Searched too.</td></tr>
+      <tr><td><code>category</code></td><td>Becomes a pill in the category dock, with a count.</td></tr>
+      <tr><td><code>tags</code></td><td>List of words for the tag filter bar and search.</td></tr>
+      <tr><td><code>date</code></td><td><code>YYYY-MM-DD</code>. Used for Newest / Oldest sorting.</td></tr>
+      <tr><td><code>pinned</code></td><td><code>true</code> keeps it at the top in “Pinned first”.</td></tr>
+      <tr><td><code>emoji</code></td><td>Big symbol on the card cover. An emoji or a kanji.</td></tr>
+      <tr><td><code>accent</code></td><td>Cover glow colour, as a hex code.</td></tr>
+      <tr><td><code>path</code></td><td>Optional. Defaults to <code>items/&lt;slug&gt;/</code>.</td></tr>
+    </table>
+  </div>
+
+  <h2>Good to know</h2>
+  <div class="tips">
+    <div class="tip"><b>Keep links relative</b>Inside a whim, link back to the hub with <code>../../</code> and to files beside it with plain names.</div>
+    <div class="tip"><b>Phone first</b>Most visits come from an iPhone, so use big tap targets and <code>width=device-width</code>.</div>
+    <div class="tip"><b>Share one whim</b>Add <code>#whim=&lt;slug&gt;</code> to the hub address to open that whim straight in the preview stage.</div>
+    <div class="tip"><b>Publish</b>Commit and push to <code>main</code>. GitHub Pages updates <a href="https://hanataha.github.io/Whimp/">hanataha.github.io/Whimp</a> by itself.</div>
+  </div>
+
+  <footer>Whimp · a catch-all home for whims.</footer>
+</div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const slugify = (s) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'new-whim';
+  function update() {
+    const slug = slugify($('t').value);
+    const tags = $('g').value.split(',').map((x) => x.trim()).filter(Boolean);
+    const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
+    const entry = {
+      slug, title: $('t').value.trim() || 'Untitled whim', subtitle: $('s').value.trim(),
+      category: $('c').value.trim() || 'Other', tags, date: today, pinned: false,
+      emoji: $('e').value.trim() || '✦', accent: '#c9b6ff', path: 'items/' + slug + '/'
+    };
+    $('live').textContent = JSON.stringify(entry, null, 2);
+    $('liveSlug').textContent = 'items/' + slug + '/index.html';
+  }
+  ['t', 'c', 's', 'g', 'e'].forEach((id) => $(id).addEventListener('input', update));
+  update();
+  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const text = $(b.dataset.copy).textContent;
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select & copy'; }
+    setTimeout(() => { b.textContent = b.dataset.copy === 'tpl' ? 'Copy' : 'Copy entry'; }, 1500);
+  }));
+</script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23161420'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%AA%B7%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#070b14">
+<title>Lotus Pond Ripples · Whimp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #070b14; color: #f1e9dc; font-family: "Inter", -apple-system, sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  .hud { position: fixed; left: 0; right: 0; top: 0; padding: calc(14px + env(safe-area-inset-top)) 16px 0; pointer-events: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  h1 { margin: 0; font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: clamp(22px, 5.5vw, 34px); letter-spacing: .01em; text-shadow: 0 2px 18px rgba(0,0,0,.6); }
+  h1 em { font-weight: 400; color: #f4a6c1; }
+  .hint { margin: 4px 0 0; font-size: 13px; color: rgba(241,233,220,.7); transition: opacity .8s; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+  .back { pointer-events: auto; text-decoration: none; color: #f1e9dc; font-size: 13px; font-weight: 600; padding: 10px 14px; min-height: 40px; border-radius: 999px; background: rgba(20,24,38,.55); border: 1px solid rgba(241,233,220,.18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); white-space: nowrap; }
+  .panel { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom)); width: min(520px, calc(100% - 24px));
+    display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px 14px; align-items: center; padding: 12px 14px; border-radius: 22px;
+    background: rgba(14,18,30,.62); border: 1px solid rgba(241,233,220,.14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 18px 40px rgba(0,0,0,.4); }
+  label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: rgba(241,233,220,.8); }
+  input[type=range] { width: 100%; accent-color: #f4a6c1; height: 28px; margin: 0; }
+  .btns { display: flex; gap: 8px; grid-row: span 1; }
+  button { min-height: 42px; padding: 0 14px; border-radius: 14px; border: 1px solid rgba(241,233,220,.2); background: rgba(255,255,255,.06); color: #f1e9dc; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  button[aria-pressed="true"] { background: rgba(244,166,193,.28); border-color: #f4a6c1; }
+  button:active { transform: scale(.95); }
+  .counter { position: fixed; right: 16px; bottom: calc(110px + env(safe-area-inset-bottom)); font-size: 12px; color: rgba(241,233,220,.6); pointer-events: none; }
+  @media (max-width: 460px) { .panel { grid-template-columns: 1fr 1fr; } .btns { grid-column: 1 / -1; justify-content: stretch; } .btns button { flex: 1; } .counter { bottom: calc(160px + env(safe-area-inset-bottom)); } }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Lotus pond. Tap to make ripples."></canvas>
+<div class="hud">
+  <div>
+    <h1>Lotus Pond <em>Ripples</em></h1>
+    <p class="hint" id="hint">Tap the water. Drag to trail ripples.</p>
+  </div>
+  <a class="back" href="../../">← Whimp</a>
+</div>
+<div class="counter" id="counter"></div>
+<div class="panel">
+  <label>Wind <input id="wind" type="range" min="0" max="100" value="30"></label>
+  <label>Glow <input id="glow" type="range" min="0" max="100" value="70"></label>
+  <div class="btns">
+    <button id="moon" type="button" aria-pressed="true">☾ Moon</button>
+    <button id="clear" type="button">Clear</button>
+  </div>
+</div>
+<script>
+(() => {
+  const cv = document.getElementById('c');
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, DPR = 1;
+  const windEl = document.getElementById('wind');
+  const glowEl = document.getElementById('glow');
+  const moonBtn = document.getElementById('moon');
+  const counter = document.getElementById('counter');
+  const hint = document.getElementById('hint');
+  let moon = true, taps = 0;
+
+  const ripples = [], petals = [], motes = [], pads = [], blooms = [], fish = [];
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.floor(W * DPR); cv.height = Math.floor(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Lotus pads placed with a gentle layout
+  const padSpots = [[.18,.30,.9],[.78,.24,1.1],[.62,.62,.8],[.30,.74,1.0],[.86,.78,.7],[.48,.40,.6],[.10,.58,.65]];
+  padSpots.forEach(([x, y, s], i) => pads.push({ x, y, s, rot: rand(0, Math.PI * 2), bob: rand(0, 6), bloom: i % 3 !== 1 }));
+
+  for (let i = 0; i < 26; i++) petals.push({ x: rand(0, 1), y: rand(0, 1), r: rand(5, 11), rot: rand(0, 6.28), spin: rand(-.01, .01), drift: rand(.4, 1), hue: rand(330, 350) });
+  for (let i = 0; i < 34; i++) motes.push({ x: rand(0, 1), y: rand(0, 1), r: rand(1, 2.4), p: rand(0, 6.28), sp: rand(.004, .012) });
+  for (let i = 0; i < 3; i++) fish.push({ x: rand(.2, .8), y: rand(.3, .8), a: rand(0, 6.28), sp: rand(.0006, .0011), len: rand(26, 40), hue: i === 1 ? 20 : 35, turn: rand(-.002, .002) });
+
+  function addRipple(x, y, strength = 1) {
+    ripples.push({ x, y, r: 2, max: rand(90, 150) * strength, life: 1, strength });
+    if (ripples.length > 80) ripples.shift();
+  }
+
+  // pointer
+  let down = false, lastX = 0, lastY = 0;
+  cv.addEventListener('pointerdown', (e) => { down = true; lastX = e.clientX; lastY = e.clientY; addRipple(e.clientX, e.clientY, 1.1); taps++; updateCounter(); hint.style.opacity = 0; });
+  cv.addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const d = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+    if (d > 22) { addRipple(e.clientX, e.clientY, .6); lastX = e.clientX; lastY = e.clientY; }
+  });
+  window.addEventListener('pointerup', () => { down = false; });
+  window.addEventListener('pointercancel', () => { down = false; });
+
+  function updateCounter() { counter.textContent = taps ? taps + (taps === 1 ? ' ripple dropped' : ' ripples dropped') : ''; }
+  document.getElementById('clear').addEventListener('click', () => { ripples.length = 0; taps = 0; updateCounter(); });
+  moonBtn.addEventListener('click', () => { moon = !moon; moonBtn.setAttribute('aria-pressed', String(moon)); moonBtn.textContent = moon ? '☾ Moon' : '☀ Dawn'; });
+
+  function drawPad(p, t) {
+    const x = p.x * W, y = p.y * H + Math.sin(t * .0008 + p.bob) * 2;
+    const R = Math.min(W, H) * .11 * p.s;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(p.rot + Math.sin(t * .0003 + p.bob) * .05);
+    ctx.scale(1, .62);
+    // shadow
+    ctx.beginPath(); ctx.arc(4, 8, R, 0, 6.283); ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fill();
+    const g = ctx.createRadialGradient(-R * .3, -R * .3, R * .1, 0, 0, R);
+    g.addColorStop(0, moon ? '#2f5a45' : '#4f8a63');
+    g.addColorStop(1, moon ? '#173526' : '#2d5a3d');
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.arc(0, 0, R, .28, 6.0);
+    ctx.closePath();
+    ctx.fillStyle = g; ctx.fill();
+    ctx.strokeStyle = 'rgba(180,230,190,.18)'; ctx.lineWidth = 1.2;
+    for (let i = 0; i < 9; i++) { const a = .4 + i * .62; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * R * .95, Math.sin(a) * R * .95); ctx.stroke(); }
+    ctx.restore();
+
+    if (p.bloom) {
+      ctx.save();
+      ctx.translate(x + R * .25, y - R * .18);
+      const s = R * .42;
+      for (let layer = 0; layer < 2; layer++) {
+        const n = layer ? 5 : 7;
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * 6.283 + layer * .4;
+          ctx.save(); ctx.rotate(a);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(s * .45, -s * (layer ? .7 : 1.05), 0, -s * (layer ? .95 : 1.35));
+          ctx.quadraticCurveTo(-s * .45, -s * (layer ? .7 : 1.05), 0, 0);
+          ctx.fillStyle = layer ? '#ffd6e4' : (moon ? '#e98fb0' : '#f2a3bf');
+          ctx.globalAlpha = .95;
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+      ctx.beginPath(); ctx.arc(0, 0, s * .18, 0, 6.283); ctx.fillStyle = '#f6d77a'; ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function drawPetal(p) {
+    ctx.save();
+    ctx.translate(p.x * W, p.y * H);
+    ctx.rotate(p.rot);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, p.r, p.r * .5, 0, 0, 6.283);
+    ctx.fillStyle = 'hsla(' + p.hue + ', 80%, 80%, .85)';
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawFish(f, t, glow) {
+    const x = f.x * W, y = f.y * H;
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate(f.a);
+    ctx.globalAlpha = .38;
+    const L = f.len;
+    const wag = Math.sin(t * .008 + f.len) * .35;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, L * .5, L * .17, 0, 0, 6.283);
+    ctx.fillStyle = 'hsl(' + f.hue + ', 85%, ' + (55 + glow * 10) + '%)';
+    ctx.shadowColor = 'hsl(' + f.hue + ', 90%, 60%)'; ctx.shadowBlur = 14 * glow;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-L * .45, 0); ctx.lineTo(-L * .8, -L * .18 + wag * 6); ctx.lineTo(-L * .8, L * .18 + wag * 6); ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  let last = performance.now();
+  function frame(t) {
+    const dt = Math.min(40, t - last); last = t;
+    const wind = windEl.value / 100;
+    const glow = glowEl.value / 100;
+
+    // water
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    if (moon) { bg.addColorStop(0, '#0b1426'); bg.addColorStop(.55, '#0a1a24'); bg.addColorStop(1, '#061016'); }
+    else { bg.addColorStop(0, '#3a4d6b'); bg.addColorStop(.5, '#2d5a66'); bg.addColorStop(1, '#1d3f45'); }
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    // moon / sun reflection
+    const mx = W * .7, my = H * .18;
+    const mg = ctx.createRadialGradient(mx, my, 0, mx, my, Math.max(W, H) * .45);
+    mg.addColorStop(0, moon ? 'rgba(230,236,255,' + (.10 + glow * .18) + ')' : 'rgba(255,214,160,' + (.18 + glow * .2) + ')');
+    mg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = mg; ctx.fillRect(0, 0, W, H);
+    ctx.beginPath(); ctx.arc(mx, my, 26, 0, 6.283);
+    ctx.fillStyle = moon ? 'rgba(240,244,255,' + (.55 + glow * .35) + ')' : 'rgba(255,226,170,.85)';
+    ctx.shadowColor = moon ? '#dfe7ff' : '#ffd08a'; ctx.shadowBlur = 30 * glow + 6; ctx.fill(); ctx.shadowBlur = 0;
+    if (moon) { ctx.beginPath(); ctx.arc(mx + 10, my - 6, 22, 0, 6.283); ctx.fillStyle = bg; ctx.globalAlpha = .0; ctx.fill(); ctx.globalAlpha = 1; }
+
+    // shimmer lines
+    ctx.strokeStyle = moon ? 'rgba(200,220,255,.05)' : 'rgba(255,240,210,.08)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 14; i++) {
+      const y = ((i * 97 + t * .01 * (1 + wind)) % (H + 40)) - 20;
+      const x = (Math.sin(t * .0004 + i) * 30) + (i % 3) * W / 3;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 40, y + 3, x + 90, y); ctx.stroke();
+    }
+
+    // fish under pads
+    fish.forEach((f) => {
+      f.a += f.turn * dt + Math.sin(t * .0005 + f.len) * .0008 * dt;
+      f.x += Math.cos(f.a) * f.sp * dt * (W / 400 + .5);
+      f.y += Math.sin(f.a) * f.sp * dt * (H / 400 + .5);
+      if (f.x < .05 || f.x > .95) f.a = Math.PI - f.a;
+      if (f.y < .08 || f.y > .92) f.a = -f.a;
+      drawFish(f, t, glow);
+    });
+
+    pads.forEach((p) => drawPad(p, t));
+
+    // ripples
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const r = ripples[i];
+      r.r += dt * .075 * (1 + r.strength * .2);
+      r.life = 1 - r.r / r.max;
+      if (r.life <= 0) { ripples.splice(i, 1); continue; }
+      for (let k = 0; k < 3; k++) {
+        const rr = r.r - k * 12;
+        if (rr <= 0) continue;
+        const a = r.life * (.55 - k * .14) * r.strength;
+        ctx.beginPath();
+        ctx.ellipse(r.x, r.y, rr, rr * .55, 0, 0, 6.283);
+        ctx.strokeStyle = 'rgba(255, 214, 230,' + Math.max(0, a) + ')';
+        ctx.lineWidth = 1.6 - k * .3;
+        ctx.shadowColor = 'rgba(244,166,193,' + glow + ')';
+        ctx.shadowBlur = 12 * glow * r.life;
+        ctx.stroke();
+      }
+      ctx.shadowBlur = 0;
+      if (r.r < 26) {
+        ctx.beginPath(); ctx.ellipse(r.x, r.y, 10 * (1 - r.r / 26) + 2, 5, 0, 0, 6.283);
+        ctx.fillStyle = 'rgba(255,230,240,' + (.5 * glow + .2) + ')'; ctx.fill();
+      }
+    }
+
+    // petals
+    petals.forEach((p) => {
+      p.x += (wind * .00012 + .00002) * dt * p.drift * 60 / 16;
+      p.y += Math.sin(t * .001 + p.drift * 9) * .00004 * dt + wind * .00003 * dt;
+      p.rot += p.spin * dt * .06 * (1 + wind);
+      // pushed by nearby ripples
+      for (const r of ripples) {
+        const dx = p.x * W - r.x, dy = (p.y * H - r.y) / .55;
+        const d = Math.hypot(dx, dy);
+        if (Math.abs(d - r.r) < 10 && d > 1) { p.x += dx / d * .0015; p.y += dy / d * .001; }
+      }
+      if (p.x > 1.05) p.x = -.05;
+      if (p.y > 1.05) p.y = -.05;
+      if (p.y < -.05) p.y = 1.05;
+      drawPetal(p);
+    });
+
+    // firefly motes
+    motes.forEach((m) => {
+      m.p += m.sp * dt;
+      const x = m.x * W + Math.sin(m.p) * 18 + wind * Math.sin(m.p * .5) * 20;
+      const y = m.y * H + Math.cos(m.p * .7) * 14;
+      const a = (.25 + .55 * (Math.sin(m.p * 2.3) * .5 + .5)) * (.3 + glow * .7) * (moon ? 1 : .35);
+      ctx.beginPath(); ctx.arc(x, y, m.r, 0, 6.283);
+      ctx.fillStyle = 'rgba(255, 236, 170,' + a + ')';
+      ctx.shadowColor = 'rgba(255, 220, 120,.9)'; ctx.shadowBlur = 10 * glow;
+      ctx.fill();
+    });
+    ctx.shadowBlur = 0;
+
+    // vignette
+    const v = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .75);
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.45)');
+    ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+
+    requestAnimationFrame(frame);
+  }
+  // a welcoming first ripple
+  setTimeout(() => addRipple(W * .5, H * .52, 1), 500);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

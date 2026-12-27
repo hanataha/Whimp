@@ -1,0 +1,63 @@
+{
+  "site": {
+    "title": "Whimp",
+    "tagline": "One little home for every whim.",
+    "owner": "hanataha"
+  },
+  "whims": [
+    {
+      "slug": "lotus-pond",
+      "title": "Lotus Pond Ripples",
+      "subtitle": "Tap the quiet pond and watch glowing ripples spread between the lotus leaves, drifting petals and sleepy fireflies.",
+      "category": "Play",
+      "tags": [
+        "canvas",
+        "interactive",
+        "lotus",
+        "calm",
+        "night"
+      ],
+      "date": "2026-12-27",
+      "pinned": true,
+      "emoji": "🪷",
+      "accent": "#f4a6c1",
+      "path": "items/lotus-pond/"
+    },
+    {
+      "slug": "kanji-families",
+      "title": "Kanji Radical Families · 部首の庭",
+      "subtitle": "A small garden of kanji grouped by the big piece written inside them — the 寺 family (持つ, 時, 特, 侍, 待, 詩) and friends 青, 木, 月, 生, 方.",
+      "category": "Learn",
+      "tags": [
+        "kanji",
+        "部首",
+        "bushu",
+        "成り立ち",
+        "japanese",
+        "garden"
+      ],
+      "date": "2026-12-27",
+      "pinned": false,
+      "emoji": "寺",
+      "accent": "#9fd3b8",
+      "path": "items/kanji-families/"
+    },
+    {
+      "slug": "whimp-guide",
+      "title": "How Whimp Works",
+      "subtitle": "The two-step recipe for dropping a new whim into this site: one folder, one line in the catalog.",
+      "category": "Guide",
+      "tags": [
+        "guide",
+        "how-to",
+        "template",
+        "folders"
+      ],
+      "date": "2026-12-27",
+      "pinned": false,
+      "emoji": "📖",
+      "accent": "#e8c27a",
+      "path": "items/whimp-guide/"
+    }
+  ]
+}

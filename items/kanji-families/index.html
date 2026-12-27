@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23161420'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%AA%B7%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10140f">
+<title>Kanji Radical Families · 部首の庭 · Whimp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#10140f; --surface:#181d16; --surface2:#20271d; --line:rgba(230,236,214,.12); --text:#eef0e2; --muted:#a8b09a; --accent:#9fd3b8; --pink:#f2a7c3; --gold:#e8c27a; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: radial-gradient(800px 500px at 90% -10%, rgba(159,211,184,.14), transparent 60%), radial-gradient(600px 400px at 0% 30%, rgba(242,167,195,.08), transparent 60%), var(--bg); color: var(--text); font-family: "Inter", -apple-system, "Hiragino Sans", sans-serif; overflow-x: hidden; }
+  .wrap { width: min(1040px, 100% - 28px); margin: 0 auto; }
+  header.top { display: flex; justify-content: space-between; align-items: center; padding: calc(14px + env(safe-area-inset-top)) 0 0; }
+  .back { text-decoration: none; color: var(--text); font-size: 13px; font-weight: 600; padding: 10px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+  .jp { font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; }
+  .hero { padding: 28px 0 10px; }
+  .eyebrow { margin: 0 0 8px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1 { margin: 0; font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: clamp(32px, 7vw, 56px); line-height: 1.05; }
+  h1 .jp { color: var(--pink); font-weight: 500; }
+  .lead { color: var(--muted); max-width: 620px; margin: 12px 0 0; }
+  .search { display: flex; align-items: center; gap: 10px; margin-top: 20px; height: 52px; padding: 0 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+  .search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(159,211,184,.18); }
+  .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 16px; }
+  .families { display: flex; gap: 8px; overflow-x: auto; padding: 16px 0 6px; scrollbar-width: none; }
+  .families::-webkit-scrollbar { display: none; }
+  .fam { flex: none; min-width: 64px; min-height: 72px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; font: inherit; transition: transform .15s, border-color .2s, background .2s; }
+  .fam .k { font-size: 28px; line-height: 1.1; color: var(--text); }
+  .fam .n { font-size: 11px; }
+  .fam[aria-pressed="true"] { background: linear-gradient(160deg, rgba(159,211,184,.28), var(--surface)); border-color: var(--accent); color: var(--text); transform: translateY(-2px); }
+  .fam:active { transform: scale(.95); }
+  .famhead { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; margin: 14px 0 6px; padding: 16px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
+  .bigk { width: 92px; height: 92px; border-radius: 20px; display: grid; place-items: center; font-size: 60px; background: var(--surface2); border: 1px solid var(--line); position: relative; }
+  .bigk::before, .bigk::after { content: ""; position: absolute; background: rgba(242,167,195,.18); }
+  .bigk::before { left: 50%; top: 6px; bottom: 6px; width: 1px; } .bigk::after { top: 50%; left: 6px; right: 6px; height: 1px; }
+  .famhead h2 { margin: 0 0 4px; font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 22px; }
+  .famhead p { margin: 0; color: var(--muted); font-size: 14px; }
+  .count { font-size: 13px; color: var(--muted); margin: 12px 2px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 12px; padding-bottom: 20px; }
+  .tile { position: relative; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 20px; padding: 14px 12px 12px; text-align: left; cursor: pointer; font: inherit; min-height: 150px; display: flex; flex-direction: column; gap: 4px; transition: transform .2s, border-color .2s; animation: rise .4s both; animation-delay: calc(var(--i) * 35ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  .tile:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .tile .ch { font-size: 54px; line-height: 1.05; }
+  .tile .ch .core { color: var(--pink); }
+  .tile .rd { font-size: 13px; color: var(--accent); font-weight: 600; }
+  .tile .mn { font-size: 13px; color: var(--muted); }
+  .tile .fam-badge { position: absolute; top: 10px; right: 10px; font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 1px 6px; }
+  mark { background: rgba(232,194,122,.35); color: inherit; border-radius: 3px; }
+  .empty { text-align: center; color: var(--muted); padding: 30px 0 50px; }
+  footer { color: var(--muted); font-size: 12.5px; padding: 10px 0 calc(30px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+
+  /* detail sheet */
+  .sheet { position: fixed; inset: 0; z-index: 10; }
+  .sheet[hidden] { display: none; }
+  .sheet .bd { position: absolute; inset: 0; background: rgba(0,0,0,.55); backdrop-filter: blur(4px); }
+  .sheet .pn { position: absolute; left: 0; right: 0; bottom: 0; max-height: 88dvh; overflow-y: auto; background: var(--surface); border-radius: 26px 26px 0 0; border: 1px solid var(--line); padding: 12px 20px calc(24px + env(safe-area-inset-bottom)); animation: up .3s cubic-bezier(.2,.9,.25,1); }
+  @keyframes up { from { transform: translateY(30px); opacity: .5; } }
+  .handle { width: 42px; height: 5px; border-radius: 9px; background: var(--line); margin: 0 auto 12px; }
+  .d-top { display: flex; gap: 18px; align-items: center; }
+  .d-ch { font-size: 96px; line-height: 1; }
+  .d-ch .core { color: var(--pink); }
+  .d-title h3 { margin: 0; font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 26px; }
+  .d-title p { margin: 4px 0 0; color: var(--muted); }
+  .parts { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 18px 0 6px; }
+  .part { min-width: 70px; padding: 8px 10px; border-radius: 14px; background: var(--surface2); border: 1px solid var(--line); text-align: center; }
+  .part .p { font-size: 32px; display: block; }
+  .part small { color: var(--muted); font-size: 11px; }
+  .op { color: var(--muted); font-size: 20px; }
+  .block { margin-top: 14px; padding: 14px; border-radius: 16px; background: var(--surface2); border: 1px solid var(--line); }
+  .block h4 { margin: 0 0 6px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+  .block p { margin: 0; line-height: 1.6; font-size: 15px; }
+  .reads { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .reads div { padding: 10px 12px; border-radius: 14px; background: var(--surface2); border: 1px solid var(--line); }
+  .reads small { display: block; color: var(--muted); font-size: 11px; margin-bottom: 2px; }
+  .nav { display: flex; gap: 10px; margin-top: 18px; }
+  .nav button { flex: 1; min-height: 46px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface2); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+  @media (min-width: 720px) { .sheet .pn { left: 50%; right: auto; bottom: auto; top: 50%; transform: translate(-50%, -50%); width: min(560px, 92vw); border-radius: 26px; animation: none; } }
+  @media (max-width: 420px) { .famhead { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><span class="eyebrow" style="margin:0">Whimp · Learn</span><a class="back" href="../../">← Whimp</a></header>
+  <section class="hero">
+    <p class="eyebrow">grouped by the biggest piece inside</p>
+    <h1>Kanji Radical Families<br><span class="jp">部首の庭</span></h1>
+    <p class="lead">Pick a family and see every kanji that carries that big piece inside it. In each kanji's detail, the shared piece is tinted <span style="color:var(--pink)">pink</span>; tap any kanji for its parts, 成り立ち (origin), readings and an example word.</p>
+    <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Search kanji, reading, meaning… 例: 時, toki, wait" autocomplete="off"></label>
+  </section>
+  <div class="families" id="families" role="group" aria-label="Kanji families"></div>
+  <div class="famhead" id="famhead"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No kanji in this garden matches that.</p>
+  <footer>Origins are short, friendly summaries of the common explanations (成り立ち). Some kanji have more than one scholarly theory.</footer>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="bd" data-close></div>
+  <div class="pn" role="dialog" aria-modal="true" aria-labelledby="dMean">
+    <div class="handle"></div>
+    <div id="detail"></div>
+  </div>
+</div>
+
+<script>
+const FAMILIES = [
+  { core: '寺', name: 'Temple', reading: 'ジ · てら', note: '寺 shows a place where people go and stay (originally a government office, later a Buddhist temple). As a sound part it gives ジ / シ / トク-like sounds, and many of its children carry a sense of “holding steady”.',
+    members: [
+      { k: '寺', parts: [['土','earth'],['寸','hand / measure']], origin: 'Often explained as 之 (going) written over 寸 (a hand): a place one goes to. In today’s shape the top looks like 土.', on: 'ジ', kun: 'てら', mean: 'temple', ex: 'お寺（おてら）— temple', coreIdx: [] },
+      { k: '持', parts: [['扌','hand'],['寺','temple (sound)']], origin: 'A hand 扌 plus 寺 as the sound. To keep something in the hand: to hold.', on: 'ジ', kun: 'も(つ)', mean: 'hold, have', ex: '持つ（もつ）— to hold', coreIdx: [1] },
+      { k: '時', parts: [['日','sun'],['寺','temple (sound)']], origin: 'The sun 日 plus 寺 for sound. The sun’s movement marks the passing of time.', on: 'ジ', kun: 'とき', mean: 'time, hour', ex: '時間（じかん）— time', coreIdx: [1] },
+      { k: '特', parts: [['牛','ox'],['寺','temple (sound)']], origin: 'An ox 牛 plus 寺. Originally a special bull set aside for sacrifice, hence “special”.', on: 'トク', kun: '—', mean: 'special', ex: '特別（とくべつ）— special', coreIdx: [1] },
+      { k: '侍', parts: [['亻','person'],['寺','temple (sound)']], origin: 'A person 亻 standing beside 寺, attending closely. Later the word for a samurai who serves a lord.', on: 'ジ', kun: 'さむらい', mean: 'serve, samurai', ex: '侍（さむらい）— samurai', coreIdx: [1] },
+      { k: '待', parts: [['彳','step / road'],['寺','temple (sound)']], origin: '彳 is a small step or roadside. Waiting by the road for someone: to wait.', on: 'タイ', kun: 'ま(つ)', mean: 'wait', ex: '待つ（まつ）— to wait', coreIdx: [1] },
+      { k: '詩', parts: [['言','words'],['寺','temple (sound)']], origin: 'Words 言 arranged with 寺. Words set in rhythm and held in memory: poetry.', on: 'シ', kun: '—', mean: 'poem, poetry', ex: '詩人（しじん）— poet', coreIdx: [1] },
+      { k: '等', parts: [['⺮','bamboo'],['寺','temple (sound)']], origin: 'Bamboo 竹 over 寺. Bamboo slips sorted and lined up evenly, hence “equal”, and also “and so on”.', on: 'トウ', kun: 'ひと(しい)', mean: 'equal, class, etc.', ex: '平等（びょうどう）— equality', coreIdx: [1] },
+    ] },
+  { core: '青', name: 'Blue / green', reading: 'セイ · あお', note: '青 is the colour of fresh leaves and clear sky. As a sound part it reads セイ / ショウ, and its children often share a feeling of clarity or freshness.',
+    members: [
+      { k: '青', parts: [['龶','growing plant'],['月','moon / flesh?']], origin: 'A sprouting plant over a well or cinnabar ore (丹); the colour of new growth.', on: 'セイ・ショウ', kun: 'あお(い)', mean: 'blue, green', ex: '青空（あおぞら）— blue sky', coreIdx: [] },
+      { k: '清', parts: [['氵','water'],['青','blue (sound)']], origin: 'Water 氵 with 青: water that is clear and pure.', on: 'セイ', kun: 'きよ(い)', mean: 'clear, pure', ex: '清潔（せいけつ）— clean', coreIdx: [1] },
+      { k: '晴', parts: [['日','sun'],['青','blue (sound)']], origin: 'The sun 日 with 青: a clear, bright sky after clouds.', on: 'セイ', kun: 'は(れる)', mean: 'clear weather', ex: '晴天（せいてん）— fine weather', coreIdx: [1] },
+      { k: '静', parts: [['青','blue'],['争','struggle']], origin: '青 plus 争. To settle a dispute and become calm: quiet.', on: 'セイ', kun: 'しず(か)', mean: 'quiet, calm', ex: '静か（しずか）— quiet', coreIdx: [0] },
+      { k: '精', parts: [['米','rice'],['青','blue (sound)']], origin: 'Rice 米 with 青: polished, refined rice, hence essence, spirit and fine detail.', on: 'セイ', kun: '—', mean: 'refined, spirit', ex: '精神（せいしん）— mind, spirit', coreIdx: [1] },
+      { k: '情', parts: [['忄','heart'],['青','blue (sound)']], origin: 'The heart 忄 with 青: the feelings that rise in the heart.', on: 'ジョウ', kun: 'なさ(け)', mean: 'feeling, emotion', ex: '感情（かんじょう）— emotion', coreIdx: [1] },
+      { k: '請', parts: [['言','words'],['青','blue (sound)']], origin: 'Words 言 with 青: asking politely, requesting.', on: 'セイ', kun: 'こ(う)', mean: 'request, ask', ex: '請求（せいきゅう）— claim, bill', coreIdx: [1] },
+    ] },
+  { core: '木', name: 'Tree / wood', reading: 'モク · き', note: '木 is a picture of a tree: trunk, branches and roots. Doubling and tripling it grows a wood and then a forest. Very at home in a sawmill.',
+    members: [
+      { k: '木', parts: [['木','tree']], origin: 'A pictograph of a tree with branches above and roots below.', on: 'モク・ボク', kun: 'き', mean: 'tree, wood', ex: '木材（もくざい）— lumber', coreIdx: [] },
+      { k: '林', parts: [['木','tree'],['木','tree']], origin: 'Two trees 木 side by side: a grove or woods.', on: 'リン', kun: 'はやし', mean: 'woods, grove', ex: '林（はやし）— woods', coreIdx: [0, 1] },
+      { k: '森', parts: [['木','tree'],['木','tree'],['木','tree']], origin: 'Three trees 木: many trees together, a forest.', on: 'シン', kun: 'もり', mean: 'forest', ex: '森林（しんりん）— forest', coreIdx: [0, 1, 2] },
+      { k: '休', parts: [['亻','person'],['木','tree']], origin: 'A person 亻 leaning against a tree 木: resting.', on: 'キュウ', kun: 'やす(む)', mean: 'rest', ex: '休憩（きゅうけい）— break', coreIdx: [1] },
+      { k: '本', parts: [['木','tree'],['一','root mark']], origin: 'A tree 木 with a line marking its base: the root, the origin, and later a book.', on: 'ホン', kun: 'もと', mean: 'origin, book', ex: '日本（にほん）— Japan', coreIdx: [0] },
+      { k: '材', parts: [['木','tree'],['才','talent (sound)']], origin: 'Wood 木 with 才 for sound: timber, material.', on: 'ザイ', kun: '—', mean: 'lumber, material', ex: '材料（ざいりょう）— material', coreIdx: [0] },
+      { k: '板', parts: [['木','tree'],['反','reverse (sound)']], origin: 'Wood 木 with 反: a flat piece of wood, a board.', on: 'ハン', kun: 'いた', mean: 'board, plank', ex: '板（いた）— board', coreIdx: [0] },
+      { k: '村', parts: [['木','tree'],['寸','measure (sound)']], origin: 'Trees 木 gathered with 寸: a settlement among trees, a village.', on: 'ソン', kun: 'むら', mean: 'village', ex: '村（むら）— village', coreIdx: [0] },
+    ] },
+  { core: '月', name: 'Moon / month', reading: 'ゲツ · つき', note: '月 is a crescent moon. It also stands for “month”, and in many kanji a squeezed 月 is actually 肉 (flesh), as in 腕 and 服’s right side historically.',
+    members: [
+      { k: '月', parts: [['月','moon']], origin: 'A pictograph of a crescent moon.', on: 'ゲツ・ガツ', kun: 'つき', mean: 'moon, month', ex: '満月（まんげつ）— full moon', coreIdx: [] },
+      { k: '明', parts: [['日','sun'],['月','moon']], origin: 'The sun 日 and the moon 月 together: bright.', on: 'メイ', kun: 'あか(るい)', mean: 'bright, clear', ex: '明日（あした）— tomorrow', coreIdx: [1] },
+      { k: '朝', parts: [['龺','sunrise'],['月','moon']], origin: 'The sun rising among plants while the moon 月 is still in the sky: morning.', on: 'チョウ', kun: 'あさ', mean: 'morning', ex: '朝（あさ）— morning', coreIdx: [1] },
+      { k: '期', parts: [['其','that (sound)'],['月','moon / month']], origin: '其 for sound plus 月 (month): an appointed time or period.', on: 'キ', kun: '—', mean: 'period, term', ex: '期間（きかん）— period', coreIdx: [1] },
+      { k: '望', parts: [['亡','lost (sound)'],['月','moon'],['王','person standing']], origin: 'A person looking up at the moon 月 from afar: to gaze, to hope.', on: 'ボウ', kun: 'のぞ(む)', mean: 'hope, wish', ex: '希望（きぼう）— hope', coreIdx: [1] },
+      { k: '朋', parts: [['月','moon'],['月','moon']], origin: 'Two matching shapes side by side (originally strings of cowrie shells): companions, friends.', on: 'ホウ', kun: 'とも', mean: 'friend', ex: '朋友（ほうゆう）— friend', coreIdx: [0, 1] },
+    ] },
+  { core: '生', name: 'Life / birth', reading: 'セイ · いきる', note: '生 shows a sprout pushing up out of the ground: life, birth, growing.',
+    members: [
+      { k: '生', parts: [['生','sprout']], origin: 'A young plant sprouting from the earth.', on: 'セイ・ショウ', kun: 'い(きる)・う(まれる)', mean: 'life, birth', ex: '生活（せいかつ）— life, living', coreIdx: [] },
+      { k: '星', parts: [['日','sun'],['生','life (sound)']], origin: 'Lights 日 in the sky, with 生 for sound: stars.', on: 'セイ', kun: 'ほし', mean: 'star', ex: '星空（ほしぞら）— starry sky', coreIdx: [1] },
+      { k: '性', parts: [['忄','heart'],['生','life (sound)']], origin: 'The heart 忄 with 生: the nature one is born with.', on: 'セイ', kun: '—', mean: 'nature, gender', ex: '性格（せいかく）— personality', coreIdx: [1] },
+      { k: '姓', parts: [['女','woman'],['生','birth (sound)']], origin: 'Woman 女 with 生 (birth): the clan name passed down by birth.', on: 'セイ', kun: '—', mean: 'surname', ex: '姓名（せいめい）— full name', coreIdx: [1] },
+      { k: '産', parts: [['产','birth'],['生','life']], origin: 'A birth scene with 生 underneath: to give birth, to produce.', on: 'サン', kun: 'う(む)', mean: 'give birth, produce', ex: '生産（せいさん）— production', coreIdx: [1] },
+    ] },
+  { core: '方', name: 'Direction / way', reading: 'ホウ · かた', note: '方 is often read as a person or a plough pointing a direction. Its children often share the ホウ sound.',
+    members: [
+      { k: '方', parts: [['方','direction']], origin: 'A shape suggesting two boats side by side, or a person; came to mean direction and way.', on: 'ホウ', kun: 'かた', mean: 'direction, way, person', ex: '方法（ほうほう）— method', coreIdx: [] },
+      { k: '放', parts: [['方','direction (sound)'],['攵','strike / action']], origin: '方 plus a hand holding a stick 攵: to let go, release.', on: 'ホウ', kun: 'はな(す)', mean: 'release, let go', ex: '放送（ほうそう）— broadcast', coreIdx: [0] },
+      { k: '訪', parts: [['言','words'],['方','direction (sound)']], origin: 'Words 言 with 方: going to someone’s direction to call on them, to visit.', on: 'ホウ', kun: 'たず(ねる)', mean: 'visit', ex: '訪問（ほうもん）— visit', coreIdx: [1] },
+      { k: '防', parts: [['阝','hill / wall'],['方','direction (sound)']], origin: 'A hill or embankment 阝 with 方: a barrier that defends.', on: 'ボウ', kun: 'ふせ(ぐ)', mean: 'defend, prevent', ex: '予防（よぼう）— prevention', coreIdx: [1] },
+      { k: '坊', parts: [['土','earth'],['方','direction (sound)']], origin: 'Earth 土 with 方: a district or neighbourhood; also a boy or monk.', on: 'ボウ', kun: '—', mean: 'boy, monk, district', ex: '坊ちゃん（ぼっちゃん）— young master', coreIdx: [1] },
+      { k: '房', parts: [['戸','door'],['方','direction (sound)']], origin: 'A door 戸 with 方: a room or chamber.', on: 'ボウ', kun: 'ふさ', mean: 'chamber, tassel', ex: '暖房（だんぼう）— heating', coreIdx: [1] },
+    ] },
+];
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let fam = '寺';
+let shown = [];
+
+function toks(q) { return q.toLowerCase().split(/\s+/).filter(Boolean); }
+function hl(text, ts) {
+  let out = esc(text); if (!ts.length) return out;
+  for (const t of ts) {
+    const re = new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
+    out = out.replace(re, '<mark>$1</mark>');
+  }
+  return out;
+}
+function colored(m, famCore) {
+  // tint occurrences of the family core inside the character when it is a multi-part kanji
+  return '<span class="jp">' + esc(m.k) + '</span>';
+}
+function renderFamilies() {
+  $('#families').innerHTML = '<button class="fam" type="button" data-fam="all" aria-pressed="' + (fam === 'all') + '"><span class="k jp">全</span><span class="n">all</span></button>' +
+    FAMILIES.map((f) => '<button class="fam" type="button" data-fam="' + f.core + '" aria-pressed="' + (fam === f.core) + '"><span class="k jp">' + f.core + '</span><span class="n">' + f.members.length + '</span></button>').join('');
+}
+function renderHead() {
+  const h = $('#famhead');
+  if (fam === 'all') {
+    const n = FAMILIES.reduce((a, f) => a + f.members.length, 0);
+    h.innerHTML = '<div class="bigk jp">庭</div><div><h2>The whole garden</h2><p>All ' + n + ' kanji from ' + FAMILIES.length + ' families. The small badge shows which family each one belongs to.</p></div>';
+    return;
+  }
+  const f = FAMILIES.find((x) => x.core === fam);
+  h.innerHTML = '<div class="bigk jp">' + f.core + '</div><div><h2><span class="jp">' + f.core + '</span> family · ' + esc(f.name) + '</h2><p><b>' + esc(f.reading) + '</b> — ' + esc(f.note) + '</p></div>';
+}
+function render() {
+  renderFamilies(); renderHead();
+  const q = $('#q').value.trim(); const ts = toks(q);
+  shown = [];
+  for (const f of FAMILIES) {
+    if (!q && fam !== 'all' && f.core !== fam) continue;
+    for (const m of f.members) {
+      const hay = [m.k, m.on, m.kun, m.mean, m.ex, m.origin, f.core, f.name, ...m.parts.map((p) => p[0] + ' ' + p[1])].join(' ').toLowerCase();
+      if (ts.every((t) => hay.includes(t))) shown.push({ m, f });
+    }
+  }
+  $('#grid').innerHTML = shown.map(({ m, f }, i) =>
+    '<button class="tile" type="button" data-i="' + i + '" style="--i:' + i + '">' +
+    ((fam === 'all' || q) ? '<span class="fam-badge jp">' + f.core + '</span>' : '') +
+    '<span class="ch">' + colored(m) + '</span>' +
+    '<span class="rd">' + hl(m.kun !== '—' ? m.kun : m.on, ts) + '</span>' +
+    '<span class="mn">' + hl(m.mean, ts) + '</span></button>').join('');
+  $('#empty').hidden = shown.length > 0;
+  $('#count').textContent = shown.length + (shown.length === 1 ? ' kanji' : ' kanji') + (q ? ' match “' + q + '”' + (fam !== 'all' ? ' across all families' : '') : '');
+}
+
+let current = 0;
+function openDetail(i) {
+  current = i;
+  const { m, f } = shown[i];
+  const parts = m.parts.map(([p, label], j) => (j ? '<span class="op">+</span>' : '') + '<span class="part"><span class="p jp"' + (p === f.core && m.k !== f.core ? ' style="color:var(--pink)"' : '') + '>' + esc(p) + '</span><small>' + esc(label) + '</small></span>').join('');
+  $('#detail').innerHTML =
+    '<div class="d-top"><div class="d-ch jp">' + esc(m.k) + '</div><div class="d-title"><h3 id="dMean">' + esc(m.mean) + '</h3><p><span class="jp">' + f.core + '</span> family · ' + esc(f.name) + '</p></div></div>' +
+    '<div class="parts">' + parts + '</div>' +
+    '<div class="reads"><div><small>音読み · on</small><span class="jp">' + esc(m.on) + '</span></div><div><small>訓読み · kun</small><span class="jp">' + esc(m.kun) + '</span></div></div>' +
+    '<div class="block"><h4>成り立ち · origin</h4><p>' + esc(m.origin) + '</p></div>' +
+    '<div class="block"><h4>Example</h4><p class="jp">' + esc(m.ex) + '</p></div>' +
+    '<div class="nav"><button type="button" id="prev">← Previous</button><button type="button" id="next">Next →</button><button type="button" data-close>Close</button></div>';
+  $('#sheet').hidden = false;
+  document.body.style.overflow = 'hidden';
+  $('#prev').onclick = () => openDetail((current - 1 + shown.length) % shown.length);
+  $('#next').onclick = () => openDetail((current + 1) % shown.length);
+}
+function closeDetail() { $('#sheet').hidden = true; document.body.style.overflow = ''; }
+
+$('#families').addEventListener('click', (e) => { const b = e.target.closest('[data-fam]'); if (!b) return; fam = b.dataset.fam; $('#q').value = ''; render(); });
+$('#q').addEventListener('input', render);
+$('#grid').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) openDetail(Number(b.dataset.i)); });
+$('#sheet').addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeDetail(); });
+document.addEventListener('keydown', (e) => {
+  if ($('#sheet').hidden) return;
+  if (e.key === 'Escape') closeDetail();
+  if (e.key === 'ArrowRight') openDetail((current + 1) % shown.length);
+  if (e.key === 'ArrowLeft') openDetail((current - 1 + shown.length) % shown.length);
+});
+render();
+</script>
+</body>
+</html>
