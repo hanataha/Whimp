@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#12101a" />
+  <title>Integrals for Babies! · Full-Color Manga · Whimp</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd166'/%3E%3Cstop offset='0.5' stop-color='%23ff6eb4'/%3E%3Cstop offset='1' stop-color='%235ce1e6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23161326'/%3E%3Ctext x='32' y='50' text-anchor='middle' font-family='Georgia,serif' font-size='48' font-weight='bold' fill='url(%23g)'%3E%E2%88%AB%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #110f1a;
+      --surface: rgba(23, 19, 36, 0.86);
+      --surface-solid: #1a1629;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #faf7ff;
+      --muted: #b6aed0;
+      --pink: #ff6eb4;
+      --cyan: #5ce1e6;
+      --gold: #ffd166;
+      --radius: 14px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", sans-serif;
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+
+    /* Top & Bottom Auto-Hiding HUD */
+    .hud {
+      position: fixed;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-color: var(--border);
+      transition: transform 0.25s cubic-bezier(.22,1,.36,1), opacity 0.22s ease;
+    }
+    .hud-top {
+      top: 0;
+      padding: calc(10px + var(--safe-top)) 12px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    .hud-bottom {
+      bottom: 0;
+      padding: 10px 14px calc(10px + var(--safe-bottom));
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    body.hud-hidden .hud-top { transform: translateY(-110%); opacity: 0; pointer-events: none; }
+    body.hud-hidden .hud-bottom { transform: translateY(110%); opacity: 0; pointer-events: none; }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-accent {
+      background: linear-gradient(135deg, rgba(255,110,180,0.28), rgba(92,225,230,0.24));
+      border-color: rgba(255, 209, 102, 0.45);
+    }
+    .title-wrap {
+      min-width: 0;
+      flex: 1;
+      text-align: center;
+    }
+    .title-main {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      background: linear-gradient(90deg, var(--gold), var(--pink), var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .title-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hud-actions { display: flex; align-items: center; gap: 6px; }
+
+    /* Mode segmented control */
+    .mode-pill {
+      display: inline-flex;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .mode-pill button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .mode-pill button.active {
+      background: linear-gradient(135deg, var(--pink), #ff9e64);
+      color: #140f1f;
+    }
+
+    /* Progress bar & scrubber */
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .page-badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold);
+      min-width: 56px;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"].scrubber {
+      flex: 1;
+      accent-color: var(--pink);
+      height: 6px;
+      cursor: pointer;
+    }
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(255,255,255,0.08);
+      z-index: 45;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--pink), var(--cyan));
+      transition: width 0.18s ease;
+    }
+
+    /* Webtoon Scroll Reader */
+    .scroll-stage {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: calc(64px + var(--safe-top)) 0 calc(84px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .manga-page {
+      position: relative;
+      width: 100%;
+      background: #1b172b;
+      overflow: hidden;
+    }
+    .manga-page img {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .page-tag {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(17, 15, 26, 0.72);
+      color: rgba(255,255,255,0.85);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      pointer-events: none;
+    }
+    .chapter-divider {
+      margin: 14px 12px 6px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(255,110,180,0.16), rgba(92,225,230,0.12));
+      border: 1px solid rgba(255, 209, 102, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .chapter-divider .ch-num {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .chapter-divider .ch-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .chapter-divider .ch-pages {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Page Flip Reader */
+    .flip-stage {
+      display: none;
+      position: fixed;
+      inset: 0;
+      padding: calc(56px + var(--safe-top)) 0 calc(72px + var(--safe-bottom));
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      touch-action: pan-y;
+    }
+    body.mode-flip .scroll-stage { display: none; }
+    body.mode-flip .flip-stage { display: flex; }
+    .flip-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .tap-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 28%;
+      z-index: 10;
+      cursor: pointer;
+    }
+    .tap-prev { left: 0; }
+    .tap-next { right: 0; }
+    .tap-center { left: 28%; right: 28%; width: auto; }
+
+    /* Chapter Jump Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(8, 6, 14, 0.68);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 65;
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--surface-solid);
+      border-top: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      padding: 14px 16px calc(20px + var(--safe-bottom));
+      transform: translateY(105%);
+      transition: transform 0.26s cubic-bezier(.22,1,.36,1);
+      max-height: 78dvh;
+      overflow-y: auto;
+    }
+    .drawer.open { transform: translateY(0); }
+    .drawer-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.22);
+      margin: 0 auto 12px;
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .drawer-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .ch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ch-item {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .ch-item.current {
+      border-color: rgba(255, 110, 180, 0.65);
+      background: rgba(255, 110, 180, 0.14);
+    }
+    .ch-item strong { display: block; font-size: 14px; }
+    .ch-item span { font-size: 12px; color: var(--muted); }
+
+    .end-card {
+      margin: 18px 14px 10px;
+      padding: 20px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,110,180,0.16), rgba(255,209,102,0.14), rgba(92,225,230,0.16));
+      border: 1px solid rgba(255,255,255,0.18);
+      text-align: center;
+    }
+    .end-card h3 { margin: 0 0 6px; font-size: 18px; color: var(--gold); }
+    .end-card p { margin: 0 0 14px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .end-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    @media (max-width: 420px) {
+      .title-sub { display: none; }
+      .btn { padding: 6px 10px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <header class="hud hud-top" id="hudTop">
+    <a class="btn" href="../../" title="Back to Whimp">← Whimp</a>
+    <div class="title-wrap">
+      <div class="title-main">Integrals for Babies!</div>
+      <div class="title-sub" id="chapterLabel">Ch 1 · The Curvy Cake Problem</div>
+    </div>
+    <div class="hud-actions">
+      <div class="mode-pill" role="tablist" aria-label="Reading mode">
+        <button id="btnScroll" class="active" type="button">Scroll</button>
+        <button id="btnFlip" type="button">Flip</button>
+      </div>
+      <button class="btn btn-accent" id="btnChapters" type="button" aria-label="Open chapters">☰</button>
+    </div>
+  </header>
+
+  <main class="scroll-stage" id="scrollStage"></main>
+
+  <section class="flip-stage" id="flipStage" aria-label="Page flip reader">
+    <div class="tap-zone tap-prev" id="tapPrev" title="Previous page"></div>
+    <div class="tap-zone tap-center" id="tapCenter" title="Toggle controls"></div>
+    <div class="tap-zone tap-next" id="tapNext" title="Next page"></div>
+    <img id="flipImg" alt="Manga page" />
+  </section>
+
+  <footer class="hud hud-bottom" id="hudBottom">
+    <div class="progress-row">
+      <button class="btn" id="btnPrev" type="button">‹ Prev</button>
+      <span class="page-badge" id="pageBadge">1 / 20</span>
+      <input class="scrubber" id="scrubber" type="range" min="1" max="20" value="1" aria-label="Jump to page" />
+      <button class="btn" id="btnNext" type="button">Next ›</button>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Chapters">
+    <div class="drawer-handle"></div>
+    <div class="drawer-head">
+      <h2>Chapters · Jump Anywhere</h2>
+      <button class="btn" id="btnCloseDrawer" type="button">Done</button>
+    </div>
+    <div class="ch-list" id="chList"></div>
+  </aside>
+
+  <script>
+    const TOTAL_PAGES = 20;
+    const CHAPTERS = [
+      { id: 1, title: "The Curvy Cake Problem", subtitle: "Slicing a curvy rainbow cake into paper-thin ribbons", start: 1, end: 5 },
+      { id: 2, title: "Meet the Stretched S (∫)", subtitle: "∫ f(x) dx anatomy, fences a to b & above vs. below the floor", start: 6, end: 10 },
+      { id: 3, title: "Speed × Time = Distance!", subtitle: "Rocket car ramps, Raindrop Tub & the Great Accumulator", start: 11, end: 16 },
+      { id: 4, title: "The Secret Undo Twin!", subtitle: "Derivatives vs. Integrals & the Big Shortcut F(b) − F(a)", start: 17, end: 20 }
+    ];
+
+    const pageSrc = (n) => "pages/page_" + String(n).padStart(2, "0") + ".jpg";
+    const chapterFor = (n) => CHAPTERS.find((c) => n >= c.start && n <= c.end) || CHAPTERS[0];
+
+    const state = {
+      mode: localStorage.getItem("integral_manga_mode") || "scroll",
+      page: Math.min(TOTAL_PAGES, Math.max(1, Number(localStorage.getItem("integral_manga_page")) || 1)),
+      hudHidden: false,
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const scrollStage = $("scrollStage");
+    const flipImg = $("flipImg");
+    const pageBadge = $("pageBadge");
+    const scrubber = $("scrubber");
+    const progressFill = $("progressFill");
+    const chapterLabel = $("chapterLabel");
+    const chList = $("chList");
+    const drawer = $("drawer");
+    const drawerBackdrop = $("drawerBackdrop");
+
+    scrubber.max = String(TOTAL_PAGES);
+
+    function buildScrollPages() {
+      const frag = document.createDocumentFragment();
+      for (let n = 1; n <= TOTAL_PAGES; n++) {
+        const ch = CHAPTERS.find((c) => c.start === n);
+        if (ch) {
+          const div = document.createElement("div");
+          div.className = "chapter-divider";
+          div.id = "ch-" + ch.id;
+          div.innerHTML =
+            '<div><div class="ch-num">Chapter ' + ch.id + '</div><div class="ch-title">' + ch.title + '</div></div>' +
+            '<div class="ch-pages">pp. ' + ch.start + '–' + ch.end + '</div>';
+          frag.appendChild(div);
+        }
+        const wrap = document.createElement("div");
+        wrap.className = "manga-page";
+        wrap.dataset.page = String(n);
+        wrap.id = "page-" + n;
+        const img = document.createElement("img");
+        img.src = pageSrc(n);
+        img.alt = "Integrals for Babies manga page " + n;
+        img.loading = n <= 3 ? "eager" : "lazy";
+        img.decoding = "async";
+        const tag = document.createElement("div");
+        tag.className = "page-tag";
+        tag.textContent = n + " / " + TOTAL_PAGES;
+        wrap.appendChild(img);
+        wrap.appendChild(tag);
+        wrap.addEventListener("click", () => toggleHud());
+        frag.appendChild(wrap);
+      }
+      const endCard = document.createElement("div");
+      endCard.className = "end-card";
+      endCard.innerHTML =
+        '<h3>Part 1 Complete! (Pages 1–20 of 32) ★</h3>' +
+        '<p>You sliced the curvy cake into ribbons, decoded <strong>∫ f(x) dx</strong>, turned speed curves into distance, and unlocked <strong>F(b) − F(a)</strong>! Pages 21–32 are coming right up.</p>' +
+        '<div class="end-actions">' +
+          '<button class="btn btn-accent" id="btnTop" type="button">↑ Read Again</button>' +
+          '<a class="btn" href="../trig-manga/">Trig Manga 📐</a>' +
+          '<a class="btn" href="../algebra-manga/">Algebra Manga 📦</a>' +
+          '<a class="btn" href="../pythagorean-manga/">Pythagorean Manga 🔺</a>' +
+          '<a class="btn" href="../../">← Back to Whimp</a>' +
+        '</div>';
+      frag.appendChild(endCard);
+      scrollStage.appendChild(frag);
+      $("btnTop").addEventListener("click", () => goToPage(1, true));
+    }
+
+    function buildDrawer() {
+      chList.innerHTML = "";
+      for (const ch of CHAPTERS) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ch-item";
+        btn.dataset.ch = String(ch.id);
+        btn.innerHTML =
+          '<div><strong>Ch ' + ch.id + ' · ' + ch.title + '</strong><span>' + ch.subtitle + '</span></div>' +
+          '<span>pp. ' + ch.start + '–' + ch.end + '</span>';
+        btn.addEventListener("click", () => {
+          closeDrawer();
+          goToPage(ch.start, true);
+        });
+        chList.appendChild(btn);
+      }
+    }
+
+    function updateUI(n) {
+      state.page = Math.min(TOTAL_PAGES, Math.max(1, n));
+      localStorage.setItem("integral_manga_page", String(state.page));
+      pageBadge.textContent = state.page + " / " + TOTAL_PAGES;
+      scrubber.value = String(state.page);
+      progressFill.style.width = ((state.page / TOTAL_PAGES) * 100).toFixed(1) + "%";
+      const ch = chapterFor(state.page);
+      chapterLabel.textContent = "Ch " + ch.id + " · " + ch.title;
+      document.querySelectorAll(".ch-item").forEach((el) => {
+        el.classList.toggle("current", Number(el.dataset.ch) === ch.id);
+      });
+      if (state.mode === "flip") {
+        flipImg.src = pageSrc(state.page);
+        flipImg.alt = "Integrals for Babies manga page " + state.page;
+        if (state.page < TOTAL_PAGES) {
+          const preload = new Image();
+          preload.src = pageSrc(state.page + 1);
+        }
+      }
+    }
+
+    function goToPage(n, smooth = false) {
+      const target = Math.min(TOTAL_PAGES, Math.max(1, n));
+      updateUI(target);
+      if (state.mode === "scroll") {
+        const el = $("page-" + target);
+        if (el) el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+      }
+    }
+
+    function setMode(mode) {
+      state.mode = mode === "flip" ? "flip" : "scroll";
+      localStorage.setItem("integral_manga_mode", state.mode);
+      document.body.classList.toggle("mode-flip", state.mode === "flip");
+      $("btnScroll").classList.toggle("active", state.mode === "scroll");
+      $("btnFlip").classList.toggle("active", state.mode === "flip");
+      updateUI(state.page);
+      if (state.mode === "scroll") {
+        requestAnimationFrame(() => {
+          const el = $("page-" + state.page);
+          if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
+        });
+      }
+    }
+
+    function toggleHud(force) {
+      state.hudHidden = typeof force === "boolean" ? force : !state.hudHidden;
+      document.body.classList.toggle("hud-hidden", state.hudHidden);
+    }
+
+    function openDrawer() {
+      toggleHud(false);
+      drawer.classList.add("open");
+      drawerBackdrop.classList.add("open");
+    }
+    function closeDrawer() {
+      drawer.classList.remove("open");
+      drawerBackdrop.classList.remove("open");
+    }
+
+    $("btnScroll").addEventListener("click", () => setMode("scroll"));
+    $("btnFlip").addEventListener("click", () => setMode("flip"));
+    $("btnChapters").addEventListener("click", openDrawer);
+    $("btnCloseDrawer").addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+    $("btnPrev").addEventListener("click", () => goToPage(state.page - 1, true));
+    $("btnNext").addEventListener("click", () => goToPage(state.page + 1, true));
+    $("tapPrev").addEventListener("click", () => goToPage(state.page - 1));
+    $("tapNext").addEventListener("click", () => goToPage(state.page + 1));
+    $("tapCenter").addEventListener("click", () => toggleHud());
+    scrubber.addEventListener("input", (e) => goToPage(Number(e.target.value), false));
+
+    let touchStartX = 0;
+    $("flipStage").addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    $("flipStage").addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 45) {
+        if (dx < 0) goToPage(state.page + 1);
+        else goToPage(state.page - 1);
+      }
+    }, { passive: true });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") {
+        if (state.mode === "flip") { e.preventDefault(); goToPage(state.page + 1); }
+      } else if (e.key === "ArrowLeft") {
+        if (state.mode === "flip") { e.preventDefault(); goToPage(state.page - 1); }
+      } else if (e.key === "Escape") {
+        closeDrawer();
+      }
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      if (state.mode !== "scroll") return;
+      let best = null;
+      for (const entry of entries) {
+        if (entry.isIntersecting && (!best || entry.intersectionRatio > best.intersectionRatio)) {
+          best = entry;
+        }
+      }
+      if (best) updateUI(Number(best.target.dataset.page));
+    }, { threshold: [0.35, 0.6] });
+
+    buildScrollPages();
+    buildDrawer();
+    document.querySelectorAll(".manga-page").forEach((el) => observer.observe(el));
+    setMode(state.mode);
+  </script>
+</body>
+</html>
