@@ -394,8 +394,8 @@
   <footer class="hud hud-bottom" id="hudBottom">
     <div class="progress-row">
       <button class="btn" id="btnPrev" type="button">‹ Prev</button>
-      <span class="page-badge" id="pageBadge">1 / 20</span>
-      <input class="scrubber" id="scrubber" type="range" min="1" max="20" value="1" aria-label="Jump to page" />
+      <span class="page-badge" id="pageBadge">1 / 32</span>
+      <input class="scrubber" id="scrubber" type="range" min="1" max="32" value="1" aria-label="Jump to page" />
       <button class="btn" id="btnNext" type="button">Next ›</button>
     </div>
   </footer>
@@ -411,12 +411,14 @@
   </aside>
 
   <script>
-    const TOTAL_PAGES = 20;
+    const TOTAL_PAGES = 32;
     const CHAPTERS = [
       { id: 1, title: "The Curvy Cake Problem", subtitle: "Slicing a curvy rainbow cake into paper-thin ribbons", start: 1, end: 5 },
       { id: 2, title: "Meet the Stretched S (∫)", subtitle: "∫ f(x) dx anatomy, fences a to b & above vs. below the floor", start: 6, end: 10 },
       { id: 3, title: "Speed × Time = Distance!", subtitle: "Rocket car ramps, Raindrop Tub & the Great Accumulator", start: 11, end: 16 },
-      { id: 4, title: "The Secret Undo Twin!", subtitle: "Derivatives vs. Integrals & the Big Shortcut F(b) − F(a)", start: 17, end: 20 }
+      { id: 4, title: "The Secret Undo Twin!", subtitle: "Derivatives vs. Integrals, the Big Shortcut F(b) − F(a), the Power Rule Reverse & + C", start: 17, end: 22 },
+      { id: 5, title: "Real-World Superpowers", subtitle: "3D volumes, woodshop & CNC, rockets, batteries, probability & the math family reunion", start: 23, end: 28 },
+      { id: 6, title: "Example, Cheat Sheet & Finale", subtitle: "Try one together, the visual dictionary, the baby cheat sheet & the lotus pond finale", start: 29, end: 32 }
     ];
 
     const pageSrc = (n) => "pages/page_" + String(n).padStart(2, "0") + ".jpg";
@@ -474,8 +476,8 @@
       const endCard = document.createElement("div");
       endCard.className = "end-card";
       endCard.innerHTML =
-        '<h3>Part 1 Complete! (Pages 1–20 of 32) ★</h3>' +
-        '<p>You sliced the curvy cake into ribbons, decoded <strong>∫ f(x) dx</strong>, turned speed curves into distance, and unlocked <strong>F(b) − F(a)</strong>! Pages 21–32 are coming right up.</p>' +
+        '<h3>You just mastered Integrals! ★</h3>' +
+        '<p>All 32 pages: you sliced the curvy cake, decoded <strong>∫ f(x) dx</strong>, turned speed into distance, used <strong>F(b) − F(a)</strong> and <strong>+ C</strong>, and saw integrals in volumes, woodshops, rockets, batteries, and weather!</p>' +
         '<div class="end-actions">' +
           '<button class="btn btn-accent" id="btnTop" type="button">↑ Read Again</button>' +
           '<a class="btn" href="../trig-manga/">Trig Manga 📐</a>' +
