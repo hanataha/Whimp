@@ -6,6 +6,24 @@
   },
   "whims": [
     {
+      "slug": "trig-manga",
+      "title": "Trigonometry for Babies! (Full-Color Manga)",
+      "subtitle": "A vibrant full-color anime manga with Mochi & Sora explaining angles, shadows, sine, cosine, tangent, and SOH-CAH-TOA from total scratch.",
+      "category": "Learn",
+      "tags": [
+        "manga",
+        "math",
+        "trigonometry",
+        "colorful",
+        "visual"
+      ],
+      "date": "2026-12-27",
+      "pinned": true,
+      "emoji": "📐",
+      "accent": "#ff6eb4",
+      "path": "items/trig-manga/"
+    },
+    {
       "slug": "lotus-pond",
       "title": "Lotus Pond Ripples",
       "subtitle": "Tap the quiet pond and watch glowing ripples spread between the lotus leaves, drifting petals and sleepy fireflies.",
