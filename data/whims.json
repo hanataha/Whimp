@@ -6,6 +6,25 @@
   },
   "whims": [
     {
+      "slug": "limit-manga",
+      "title": "Limits for Babies!",
+      "subtitle": "All 20 full-color pages: Mochi & Sora tiptoe halfway to a cookie jar, decode lim (x → a) f(x) = L, sneak up on the 0/0 hole from both sides, test LEFT = RIGHT, ride 1/x to ∞ and 0, see how limits power integrals and derivatives, and finish with a one-page baby cheat sheet and all 5 badges.",
+      "category": "Learn",
+      "tags": [
+        "manga",
+        "math",
+        "calculus",
+        "limits",
+        "colorful",
+        "visual"
+      ],
+      "date": "2026-12-29",
+      "pinned": true,
+      "emoji": "→",
+      "accent": "#cbd5e1",
+      "path": "items/limit-manga/"
+    },
+    {
       "slug": "integral-manga",
       "title": "Integrals for Babies!",
       "subtitle": "All 32 full-color pages: Mochi & Sora slice a curvy rainbow cake into paper-thin ribbons, decode ∫ f(x) dx, turn speed curves into distance, unlock F(b) − F(a), the power-rule reverse and + C, then see integrals in volumes, woodshops, rockets, batteries, and weather, ending with a one-page baby cheat sheet.",
